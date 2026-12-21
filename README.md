@@ -1,6 +1,6 @@
 <div align="center"><table width="60%"><tr>
 <td width="70"><a href="https://www.bigorangelab.com/"><img src="https://avatars.githubusercontent.com/u/18298036?s=200&v=4" width="50" alt="Big Orange Lab"></a></td>
-<td valign="middle"><strong><a href="https://www.bigorangelab.com/">Big Orange Lab</a></strong> is a full-service digital agency specialising in WordPress and HubSpot website design, development, branding, and UX for B2B organisations.</td>
+<td valign="middle"><strong><a href="https://www.bigorangelab.com/">Big Orange Lab</a></strong> is a full-service digital agency specializing in WordPress and HubSpot website design, development, branding, and UX for B2B organizations.</td>
 </tr></table></div>
 
 ---

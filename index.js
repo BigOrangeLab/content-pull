@@ -344,9 +344,9 @@ async function doAuth(siteUrl) {
         resolve();
       } else {
         res.writeHead(400, { 'Content-Type': 'text/plain' });
-        res.end('Missing credentials — auth may have been cancelled.');
+        res.end('Missing credentials — auth may have been canceled.');
         server.close();
-        reject(new Error('Auth cancelled or failed.'));
+        reject(new Error('Auth canceled or failed.'));
       }
     });
 
@@ -492,7 +492,7 @@ function metaParagraph(item, typeSlug, pageBreakBefore = false) {
   });
 }
 
-// --- Serialisers ---
+// --- Serializers ---
 
 function writeItemMarkdown(item, td, dir, fileSlug = item.slug) {
   const title = plainText(item.title?.rendered) || item.slug;
