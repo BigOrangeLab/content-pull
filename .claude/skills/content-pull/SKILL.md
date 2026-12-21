@@ -223,7 +223,7 @@ The reimport command:
 
 1. Parses both DOCXs and diffs paragraphs per post (LCS algorithm)
 2. For each change, fetches the post's raw Gutenberg block source from WordPress (`context=edit`, requires auth)
-3. Matches changed paragraphs to leaf blocks by normalised text comparison
+3. Matches changed paragraphs to leaf blocks by normalized text comparison
 4. **Programmatic path** — simple text-only leaf blocks are spliced directly
 5. **LLM path** — blocks with rich inline HTML, and all additions/deletions, are sent to an LLM for merging
 6. Changes with LLM confidence < 90% are written to `reimport-review.json` for human or agent review

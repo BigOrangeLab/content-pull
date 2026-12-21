@@ -30,14 +30,14 @@ All logic lives in `index.js`. Key sections:
 - **Utilities** (`decodeHtmlEntities`, `plainText`, `sleep`, `stripTags`) — shared helpers used throughout
 - **Credential helpers** (`loadCredentials`, `saveCredentials`, `basicAuth`) — read/write `~/.content-pull/credentials.json`
 - **`apiFetch(url, authHeader, method, data)`** — thin fetch wrapper; supports GET and POST with JSON body
-- **WordPress.com API helpers** (`normalizeWpcomPost`, `getWpcomTypes`, `fetchAllWpcom`) — parallel to the `.org` fetch functions; normalise wpcom post shape to match `.org` shape so all serialisers are API-agnostic
+- **WordPress.com API helpers** (`normalizeWpcomPost`, `getWpcomTypes`, `fetchAllWpcom`) — parallel to the `.org` fetch functions; normalize wpcom post shape to match `.org` shape so all serializers are API-agnostic
 - **DOCX helpers** (`inlineRuns`, `htmlToDocxParagraphs`, `buildDocx`, `metaParagraph`) — convert HTML directly to `docx` paragraph objects via `node-html-parser`; `buildDocx` defines the `ContentPullMeta` custom paragraph style
-- **HTML serialiser** (`writeItemHtml`) — writes a self-contained `.html` file with `<meta>` tags and `data-content-pull-meta` attribute
-- **Serialisers** (`writeItemMarkdown`, `writeItemDocx`, `writeItemHtml`, `writeAggregate`) — write individual or combined output files; all three item serialisers accept an optional `fileSlug` override (used by `--layout url` to write `index.*` files); `writeAggregate` names the file after the site hostname
+- **HTML serializer** (`writeItemHtml`) — writes a self-contained `.html` file with `<meta>` tags and `data-content-pull-meta` attribute
+- **Serializers** (`writeItemMarkdown`, `writeItemDocx`, `writeItemHtml`, `writeAggregate`) — write individual or combined output files; all three item serializers accept an optional `fileSlug` override (used by `--layout url` to write `index.*` files); `writeAggregate` names the file after the site hostname
 - **Reimport helpers** (`normText`, `parseDocxXml`, `loadDocxPosts`, `diffParagraphs`, `parseWpBlocks`, `spliceBlockText`, `initLlmClient`, `llmMerge`) — paragraph-level DOCX diff and block-splice pipeline; LLM dispatch for complex cases
 - **`doReimport(siteUrl, origPath, editedPath, opts)`** — orchestrates the full reimport flow; writes `reimport-review.json` for low-confidence items
 - **`doAuth(siteUrl)`** — Application Passwords OAuth-style flow: discovers the auth endpoint from `/wp-json/`, starts a local HTTP server, opens browser, captures callback
-- **`doPull(siteUrl, opts)`** — detects which API to use, fetches post types, paginates through all posts, delegates to the appropriate serialiser
+- **`doPull(siteUrl, opts)`** — detects which API to use, fetches post types, paginates through all posts, delegates to the appropriate serializer
 - **CLI entry point** — simple manual arg parsing at the bottom, no commander/yargs
 
 ## WordPress REST API details
@@ -73,7 +73,7 @@ The `docx` package (v8) is used for Word document generation. Key design decisio
 - **HTML→DOCX directly** — `htmlToDocxParagraphs` uses `node-html-parser` to walk the rendered HTML DOM and produce `docx` paragraph objects. Turndown is not involved in the DOCX path.
 - **`ContentPullMeta` style** — a custom named paragraph style (`w:val="ContentPullMeta"`) defined in every generated DOCX. Each post begins with one such paragraph containing JSON: `{"slug":..., "type":..., "link":..., "date":..., "modified":...}`. This survives human editing and is the hook for `reimport`.
 - **Page breaks** — `pageBreakBefore: true` on the `ContentPullMeta` paragraph of every post except the first.
-- **Aggregate filename** — uses the site hostname (`example.com.docx`), sanitised for filesystem safety.
+- **Aggregate filename** — uses the site hostname (`example.com.docx`), sanitized for filesystem safety.
 - **Non-aggregate output** — individual files always land inside a `<hostname>/` subdirectory of `--output`. Layout `type` groups by post type (`<hostname>/<type>/<slug>.ext`); layout `url` mirrors the canonical URL path (`<hostname>/<url-path>/index.ext`).
 - **`--layout url`** — strips leading/trailing slashes from `item.link`'s pathname and uses that as the directory, with `index` as the filename base. Falls back to `item.slug` if the pathname is empty.
 
